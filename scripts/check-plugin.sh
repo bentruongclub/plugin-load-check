@@ -19,7 +19,7 @@ set -uo pipefail
 SCHEMA_URL="${PLUGIN_LOAD_CHECK_SCHEMA_URL:-https://agent-plugins.org/schemas/1.0.0/plugin.schema.json}"
 
 usage() {
-  sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'
+  awk 'NR == 1 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"
   exit "${1:-0}"
 }
 
