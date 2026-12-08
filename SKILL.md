@@ -1,7 +1,7 @@
 ---
 name: plugin-load-check
 description: >
-  Prove a Cursor Plugin or Agent Plugin actually loads locally, with PASS/FAIL
+  Check whether a Cursor Plugin or Agent Plugin is well-formed and installs as a real local directory, with PASS/FAIL
   evidence instead of "should work". Validates the manifest, checks referenced
   skills/rules/MCP files exist, syntax-checks a JS stdio MCP server, installs the
   plugin as a real directory under ~/.cursor/plugins/local/<name>, optionally runs

@@ -1,6 +1,6 @@
 # Plugin Load Check
 
-An agent skill for AI coding assistants (Grok, Cursor, etc.) that **proves a Cursor Plugin or Agent Plugin actually loads locally**, with PASS/FAIL evidence, instead of "it should work now".
+An agent skill for AI coding assistants (Grok, Cursor, etc.) that **checks whether a Cursor Plugin or Agent Plugin is well-formed and installs as a real local directory**, with PASS/FAIL evidence, instead of "it should work now".
 
 This is a **skill** (markdown instructions + one bash script + a tiny installer), not a platform or runtime.
 
