@@ -19,7 +19,7 @@ set -uo pipefail
 SCHEMA_URL="${PLUGIN_LOAD_CHECK_SCHEMA_URL:-https://agent-plugins.org/schemas/1.0.0/plugin.schema.json}"
 
 usage() {
-  sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'
   exit "${1:-0}"
 }
 
@@ -168,7 +168,7 @@ if [[ -z "$REFS" ]]; then
       found=1
     fi
   done
-  [[ "$found" -eq 1 ]] || skip "paths: manifest references no component paths and no conventional dirs found"
+  [[ "$found" -eq 1 ]] || fail "paths: manifest references no component paths and no conventional dirs found"
 else
   while IFS=$'\t' read -r key rel; do
     [[ -n "$key" ]] || continue
