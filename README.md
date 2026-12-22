@@ -66,7 +66,7 @@ Each prints one `PASS`, `FAIL`, or `SKIP` line, then `OVERALL:`. Exit code is 0 
 | schema | Agent Plugins: validates against https://agent-plugins.org/schemas/1.0.0/plugin.schema.json with python `jsonschema`. SKIP (with the reason) if `jsonschema` is missing, the URL doesn't resolve, or it's a Cursor manifest without that `$schema` |
 | paths | Every referenced `skills`/`rules`/`agents`/`commands`/`hooks`/`mcpServers` path exists inside the plugin; a skills dir has at least one `SKILL.md` |
 | mcp | `node --check` on a local JS stdio server entry, if node is installed |
-| install | With `--install`: copies into `<home>/.cursor/plugins/local/<name>` and checks it is a real directory with no symlinks |
+| install | With `--install`: copies into `<home>/.cursor/plugins/local/<name>` and checks it is a real directory whose symlinks (if any) resolve inside it; broken or escaping symlinks FAIL |
 | loader | If `@anysphere/cursor-plugins` is resolvable, runs `loadUserLocalPlugins({ userHomeDir })` and looks for the plugin name |
 | ide | Always SKIP: see below |
 
