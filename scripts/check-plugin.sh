@@ -43,7 +43,7 @@ done
 
 [[ -n "$PLUGIN_DIR" ]] || usage 1
 [[ -d "$PLUGIN_DIR" ]] || { echo "Not a directory: $PLUGIN_DIR" >&2; exit 2; }
-PLUGIN_DIR="$(cd "$PLUGIN_DIR" && pwd)"
+PLUGIN_DIR="$(cd "$PLUGIN_DIR" && pwd -P)"  # physical path, so a symlinked root or parent resolves
 
 N_PASS=0; N_FAIL=0; N_SKIP=0
 pass() { echo "PASS  $1"; N_PASS=$((N_PASS + 1)); }
@@ -268,9 +268,33 @@ else
     elif [[ ! -f "$DEST/${MANIFEST#"$PLUGIN_DIR"/}" ]]; then
       fail "install: manifest missing in $DEST"
     else
-      links="$(find "$DEST" -type l | wc -l | tr -d ' ')"
-      if [[ "$links" -gt 0 ]]; then
-        fail "install: $DEST is a real dir but contains $links symlink(s)"
+      # Symlinks that resolve inside the installed dir are fine; broken ones
+      # and ones that resolve outside it are not. Prints one line per bad link.
+      bad_links="$(python3 - "$DEST" <<'PY'
+import os, sys
+root = os.path.realpath(sys.argv[1])
+for dirpath, dirnames, filenames in os.walk(root):
+    for name in sorted(dirnames + filenames):
+        p = os.path.join(dirpath, name)
+        if not os.path.islink(p):
+            continue
+        rel = os.path.relpath(p, root)
+        target = os.readlink(p)
+        if not os.path.exists(p):
+            print(f"symlink {rel} -> {target} is broken")
+            continue
+        real = os.path.realpath(p)
+        if real != root and not real.startswith(root + os.sep):
+            print(f"symlink {rel} -> {target} resolves outside the plugin dir ({real})")
+PY
+      )"
+      py_status=$?
+      if [[ "$py_status" -ne 0 ]]; then
+        fail "install: could not check symlinks in $DEST"
+      elif [[ -n "$bad_links" ]]; then
+        while IFS= read -r line; do
+          fail "install: $line"
+        done <<< "$bad_links"
       else
         pass "install: real directory at $DEST (not a symlink)"
         INSTALLED=1
