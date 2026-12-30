@@ -30,7 +30,7 @@ exit=0
 
 ### What this proves, and what it doesn't
 
-- **Proven:** the manifest is found and parses, the name is valid, the `skills` path it references exists and has a `SKILL.md`, and the plugin installs as a real directory (no symlinks) under `.cursor/plugins/local/fstack`.
+- **Proven:** the manifest is found and parses, the name is valid, the `skills` path it references exists and has a `SKILL.md`, and the plugin installs as a real directory under `.cursor/plugins/local/fstack` (symlinks inside it are allowed only if they resolve inside it).
 - **Not proven:** that Cursor shows the plugin. The loader package was not available on this box, and the IDE step can only be checked inside Cursor. The four SKIP lines say so; they are not passes.
 - fstack has no MCP server and no Agent Plugin `$schema`, so those checks are SKIP for this plugin, not for every plugin.
 
